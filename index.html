@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Verify — AI-Powered Identity Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="1" y="1" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="7" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 6h5M12 10h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 19h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M7 16v3M15 16v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">ID<span class="accent">Verify</span></span>
+    </div>
+    <nav class="nav">
+      <a href="#how-it-works" class="nav-link">How it works</a>
+      <a href="#detector" class="nav-link nav-cta">Try Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Powered by TensorFlow.js &amp; Teachable Machine
+    </div>
+    <h1 class="hero-title">
+      Detect ID Cards<br/>
+      <span class="hero-title-alt">Instantly.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Real-time AI classification — present your ID to the camera or upload an image. 
+      Works entirely in your browser. No data leaves your device.
+    </p>
+    <div class="hero-actions">
+      <a href="#detector" class="btn-primary">Start Detection</a>
+      <a href="#how-it-works" class="btn-ghost">Learn more</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Classes</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">224px</span><span class="stat-label">Input Size</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">On-Device</span></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="6" width="24" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Input</h3>
+        <p>Capture from webcam in real-time or upload an image file from your device.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 14h4M20 14h4M14 4v4M14 20v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 14l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Analyse</h3>
+        <p>MobileNet-based neural network processes your image at 224×224 resolution.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M7 14l5 5 9-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Result</h3>
+        <p>Get an instant verdict: <strong>ID Present</strong> or <strong>No ID / No Entry</strong> with confidence scores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Detector -->
+  <section class="detector-section" id="detector">
+    <div class="section-label">Live Demo</div>
+    <h2 class="section-title">ID Detector</h2>
+
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btn-webcam" onclick="switchMode('webcam')">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        Webcam
+      </button>
+      <button class="mode-btn" id="btn-upload" onclick="switchMode('upload')">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 10V3M5 6l3-3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 11v1a2 2 0 002 2h8a2 2 0 002-2v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        Upload
+      </button>
+    </div>
+
+    <div class="detector-layout">
+      <!-- Input Panel -->
+      <div class="input-panel">
+        <!-- Webcam Mode -->
+        <div id="webcam-mode" class="input-mode">
+          <div class="preview-frame" id="webcam-frame">
+            <div class="preview-placeholder" id="webcam-placeholder">
+              <div class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <rect x="4" y="10" width="40" height="28" rx="4" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="24" cy="24" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <p>Webcam not started</p>
+              <span>Click the button below to begin</span>
+            </div>
+            <video id="webcam-video" autoplay playsinline muted></video>
+            <canvas id="webcam-canvas" style="display:none;"></canvas>
+            <div class="scan-line" id="scan-line"></div>
+          </div>
+          <div class="webcam-controls">
+            <button class="ctrl-btn primary" id="webcam-start-btn" onclick="startWebcam()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="8" cy="8" r="3" fill="currentColor"/>
+              </svg>
+              Start Camera
+            </button>
+            <button class="ctrl-btn" id="webcam-stop-btn" onclick="stopWebcam()" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="4" y="4" width="8" height="8" rx="1" fill="currentColor"/>
+              </svg>
+              Stop
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Mode -->
+        <div id="upload-mode" class="input-mode" style="display:none;">
+          <div class="upload-drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()" 
+               ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+            <div class="preview-frame" id="upload-preview-frame" style="display:none;">
+              <img id="upload-preview-img" alt="Preview" />
+            </div>
+            <div class="drop-placeholder" id="drop-placeholder">
+              <div class="drop-icon">
+                <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                  <path d="M26 32V16M19 23l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 36v2a4 4 0 004 4h24a4 4 0 004-4v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="4" y="4" width="44" height="44" rx="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+                </svg>
+              </div>
+              <p>Drop image here</p>
+              <span>or click to browse — PNG, JPG, WEBP</span>
+            </div>
+          </div>
+          <input type="file" id="file-input" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
+          <div class="upload-controls">
+            <button class="ctrl-btn primary" onclick="classifyUpload()" id="classify-upload-btn" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Analyse Image
+            </button>
+            <button class="ctrl-btn" onclick="clearUpload()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results-panel">
+        <div class="results-header">
+          <span class="results-label">Analysis Result</span>
+          <div class="model-status" id="model-status">
+            <span class="status-dot loading"></span>
+            <span id="status-text">Loading model…</span>
+          </div>
+        </div>
+
+        <!-- Verdict -->
+        <div class="verdict-card" id="verdict-card">
+          <div class="verdict-idle">
+            <div class="verdict-idle-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <path d="M20 12v10M20 26v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>Awaiting input</p>
+            <span>Start webcam or upload an image to detect</span>
+          </div>
+          <div class="verdict-result" id="verdict-result" style="display:none;">
+            <div class="verdict-icon" id="verdict-icon"></div>
+            <div class="verdict-label" id="verdict-label">—</div>
+            <div class="verdict-conf" id="verdict-conf">—</div>
+          </div>
+        </div>
+
+        <!-- Class Scores -->
+        <div class="scores-section">
+          <div class="scores-title">Confidence Breakdown</div>
+          <div class="score-bars" id="score-bars">
+            <div class="score-bar-item">
+              <div class="score-bar-label">
+                <span>ID Present</span>
+                <span class="score-val" id="score-id">—</span>
+              </div>
+              <div class="score-bar-track">
+                <div class="score-bar-fill id-fill" id="bar-id" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="score-bar-item">
+              <div class="score-bar-label">
+                <span>No ID / No Entry</span>
+                <span class="score-val" id="score-noid">—</span>
+              </div>
+              <div class="score-bar-track">
+                <div class="score-bar-fill noid-fill" id="bar-noid" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="history-section">
+          <div class="scores-title">Recent Detections</div>
+          <div class="history-list" id="history-list">
+            <div class="history-empty">No detections yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="logo-text" style="font-size:1rem;">ID<span class="accent">Verify</span></span>
+      <span class="footer-note">All processing happens on-device. No images are uploaded to any server.</span>
+      <div class="footer-tags">
+        <span class="tag">TensorFlow.js</span>
+        <span class="tag">Teachable Machine</span>
+        <span class="tag">MobileNet</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
